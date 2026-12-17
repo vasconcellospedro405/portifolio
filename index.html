@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Vasconcellos | Audiovisual & Content Creation</title>
+<meta name="description" content="Portfólio de Pedro Vasconcellos: captação, edição de vídeo e storymaker. Peça uma proposta.">
+<meta property="og:title" content="Pedro Vasconcellos | Audiovisual & Content Creation">
+<meta property="og:description" content="Captação, edição e storymaker.">
+<link rel="preload" as="image" href="pedro.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--paper:#F1EFE9;--clay:#C66B45;--stone:#85847D;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--text:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--text);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.dark{background:var(--ink);color:var(--paper)}
+section{padding:clamp(72px,12vw,160px) var(--pad)}
+h1,h2,h3{font-family:var(--display);line-height:.95;letter-spacing:-.03em}
+h2{font-size:clamp(2.2rem,6vw,5rem);font-weight:500;max-width:16ch;text-transform:uppercase;letter-spacing:-.045em}
+.ar{color:var(--clay);margin-right:.15em}
+.tag{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--stone);margin-bottom:clamp(28px,5vw,64px)}
+.muted{color:var(--stone)}
+
+/* NAV (pílulas flutuantes, como na referência) */
+header{position:fixed;inset:14px var(--pad) auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 6px 5px 18px;display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);font-size:.85rem}
+.pill a:hover{opacity:.55}
+.logo{font-family:var(--display);font-weight:800;letter-spacing:-.04em}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none}
+.date{color:var(--paper);mix-blend-mode:difference;font-size:.8rem;line-height:1.3;text-align:center}
+@media(max-width:640px){.hide-m,.date{display:none}}
+
+/* BOTÕES */
+.btn{display:inline-flex;gap:.6em;align-items:center;font:inherit;font-weight:500;padding:16px 26px;border:1px solid currentColor;border-radius:999px;transition:background .3s,color .3s,border-color .3s;cursor:pointer;background:none}
+.btn.solid{background:var(--clay);border-color:var(--clay);color:var(--ink)}
+.btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+.btn.light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn.light:hover{background:var(--clay);border-color:var(--clay)}
+.frame{aspect-ratio:4/5;border:1px solid #333;border-radius:22px;display:grid;place-items:center;text-align:center;color:var(--stone);font-size:.8rem;padding:12px;background:#1d1d1d;overflow:hidden}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover}
+
+/* HERO: retrato em tela cheia + wordmark gigante (linguagem editorial) */
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 22px;z-index:2;overflow:hidden;color:var(--paper);background:#171717}
+.hero-img{position:absolute;top:0;right:0;height:100%;width:min(62%,calc(100svh*.667));object-fit:cover;object-position:50% 22%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+@media(max-width:900px){.hero-img{width:100%;-webkit-mask-image:none;mask-image:none}}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(23,23,23,.9),rgba(23,23,23,0) 55%)}
+.hero-info{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 32px;flex-wrap:wrap}
+.hero-info .l{display:flex;flex-direction:column;font-size:.85rem;line-height:1.35;text-transform:uppercase;letter-spacing:.04em}
+.hero-info .l p{max-width:30ch;margin-top:12px;text-transform:none;letter-spacing:0;color:#d8d6cf;font-size:.95rem}
+.hero-info .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero .btn:not(.solid):hover{background:var(--paper);color:var(--ink)}
+.cue{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-left:10px;opacity:.85}
+.wm{font-weight:800;font-size:clamp(2.2rem,9.6vw,10.5rem);line-height:.92;letter-spacing:-.06em;white-space:nowrap;position:relative;padding-bottom:.1em;margin-top:14px}
+.wm span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.35s + var(--i)*.045s)}
+.wm .pt{width:.17em;height:.17em;margin-left:.06em;background:var(--clay)}
+@keyframes rise{from{transform:translateY(110%)}}
+.hero-wipe{position:absolute;inset:0;background:var(--paper);opacity:0;z-index:6;pointer-events:none}
+.load{animation:in .9s cubic-bezier(.2,.7,.2,1) backwards}
+.load.d2{animation-delay:.15s}.load.d3{animation-delay:.3s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:700px){.hero-info .r{width:100%}.cue{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.wm span{transform:none}}
+
+/* SOBRE */
+.about{display:grid;grid-template-columns:repeat(12,1fr);gap:32px var(--pad)}
+.about h2{grid-column:1/-1}
+.about .copy{grid-column:1/8;font-family:var(--display);font-weight:300;font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.25;letter-spacing:-.01em}
+.about ul{grid-column:9/-1;list-style:none;align-self:end}
+.about li{padding:14px 0;border-top:1px solid #c9c6bd}
+@media(max-width:800px){.about .copy,.about ul{grid-column:1/-1}}
+
+/* PROJETOS: carrossel horizontal escalonado */
+.works-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:.9rem;background:none;color:var(--stone);border:0;padding:6px 12px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--pad) 24px;margin:0 calc(var(--pad)*-1);align-items:flex-start;scrollbar-width:none}
+.grid::-webkit-scrollbar{display:none}
+.proj{flex:0 0 clamp(240px,26vw,380px);scroll-snap-align:start;cursor:pointer;text-align:left;background:none;border:0;color:inherit;font:inherit;display:block}
+.proj:nth-child(even){margin-top:clamp(40px,7vw,110px)}
+.proj .frame{aspect-ratio:var(--r,4/5);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .frame{transform:scale(.97)}
+.proj h3{font-size:1.4rem;font-weight:500;margin-top:14px;line-height:1.1;text-transform:uppercase;letter-spacing:-.03em}
+.proj small{color:var(--stone);display:block;margin-top:4px}
+.proj[hidden]{display:none}
+
+/* MODAL */
+dialog{margin:auto;width:min(960px,94vw);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border:0;border-radius:6px;padding:0}
+dialog::backdrop{background:rgba(23,23,23,.85)}
+.m-body{display:grid;grid-template-columns:1.4fr 1fr}
+.m-body .frame{aspect-ratio:auto;min-height:340px;height:100%;border:0;border-radius:0}
+.m-info{padding:32px;display:flex;flex-direction:column;gap:14px}
+.m-info h3{font-size:2rem}
+.m-close{position:absolute;top:10px;right:10px;background:var(--ink);color:var(--paper);border:0;border-radius:50%;width:40px;height:40px;font-size:1.2rem;cursor:pointer}
+@media(max-width:700px){.m-body{grid-template-columns:1fr}}
+
+/* SERVIÇOS */
+.svc{margin-top:56px}
+.svc article{display:grid;grid-template-columns:80px 1fr 1fr;gap:16px 32px;padding:28px 0;border-top:1px solid #c9c6bd;transition:padding .3s}
+.svc article:hover{padding-left:12px}
+.svc .n{color:var(--clay);font-family:var(--display)}
+.svc h3{font-size:clamp(1.5rem,3.2vw,2.6rem);font-weight:500}
+@media(max-width:700px){.svc article{grid-template-columns:40px 1fr}.svc article p{grid-column:2}}
+
+/* CONTATO */
+.contact h2{font-size:clamp(2.6rem,8.5vw,8rem);max-width:12ch}
+.contact p{max-width:44ch;margin:32px 0;color:#cfcdc6;font-size:1.15rem}
+.contact .btn{font-size:1.05rem;padding:20px 34px}
+.links{display:flex;gap:12px 28px;flex-wrap:wrap;margin-top:40px;align-items:center}
+.links a,.links button{border-bottom:1px solid #555;padding-bottom:2px;background:none;border-top:0;border-inline:0;color:inherit;font:inherit;cursor:pointer}
+.links a:hover,.links button:hover{border-color:var(--clay)}
+
+/* RODAPÉ */
+footer{background:var(--ink);color:var(--paper);padding:40px var(--pad);border-top:1px solid #333;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:.9rem}
+footer strong{font-family:var(--display);font-weight:800;display:block}
+footer .muted{display:block}
+footer nav{align-self:end}
+
+/* revelação de rolagem (só nos projetos) */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.load,.rv{opacity:1;transform:none}}
+
+/* SMARTPHONE 3D + camadas */
+main>section:not(.hero){position:relative;z-index:2}
+main>section:not(.hero):not(.dark){background:var(--paper)}
+.pill{box-shadow:0 0 0 1px rgba(23,23,23,.1),0 8px 24px rgba(23,23,23,.08)}
+.btn:not(.solid):hover{background:var(--ink);color:var(--paper)}
+
+
+.arr{width:.8em;height:.8em;flex:none;display:inline-block;vertical-align:baseline}
+.dot .arr{width:12px;height:12px}
+.coin{--cw:clamp(110px,13vw,180px);position:absolute;top:74px;right:clamp(8px,3.4vw,48px);width:var(--cw);height:calc(var(--cw)/1.45);z-index:1;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(23,23,23,.2));animation:coinIn 1.2s ease .3s backwards}
+@keyframes coinIn{from{opacity:0;transform:translateY(-12px)}}
+.coin-fb{position:absolute;top:84px;right:clamp(12px,4vw,56px);width:clamp(84px,10vw,140px);height:auto;z-index:1}
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="pill"><a class="logo" href="#top">PV</a><a class="hide-m" href="#sobre">Sobre</a><a class="hide-m" href="#projetos">Projetos</a><a class="hide-m" href="#servicos">Serviços</a></div>
+  <div class="date">Portfólio<br>2026</div>
+  <a class="pill wa-link" href="#contato" target="_blank" rel="noopener">Proposta <span class="dot"><svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span></a>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <canvas id="coin" class="coin" aria-hidden="true"></canvas><img id="coinFb" class="coin-fb" alt="" hidden>
+  <img class="hero-img" src="pedro.jpg" alt="Pedro Vasconcellos sorrindo e fazendo um sinal de joinha" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="hero-info load d2">
+    <div class="l"><span id="heroRole"></span><span id="heroSkills"></span><p id="heroPhrase"></p></div>
+    <div class="r">
+      <a class="btn" href="#projetos">Projetos</a>
+      <a class="btn solid wa-link" href="#contato" target="_blank" rel="noopener">Solicitar uma proposta <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+      <a class="cue" href="#sobre">Role ↓</a>
+    </div>
+  </div>
+  <h1 class="wm" id="wm" aria-label="Pedro Vasconcellos">pedrovasconcellos.</h1>
+  <div class="hero-wipe"></div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about">
+  <div class="tag"><span>/Sobre</span><span>Audiovisual &amp; Content Creation</span></div>
+  <h2>Olhar antes do clique.</h2>
+  <p class="copy" id="aboutText"></p>
+  <ul id="areas"></ul>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" class="dark">
+  <div class="tag" style="display:flex"><span>/Projetos</span><span>Seleção 2026</span></div>
+  <div class="works-head">
+    <h2>Projetos</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="tag" style="display:flex"><span>/Serviços</span><span>Captação | Edição | Storymaker</span></div>
+  <h2><span class="ar">→</span>O que eu faço</h2>
+  <div class="svc" id="services"></div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contact dark">
+  <h2>Tem uma ideia? Vamos tirar ela do papel.</h2>
+  <p>Se você está procurando alguém para transformar sua ideia em conteúdo, me conta um pouco sobre o projeto.</p>
+  <a class="btn solid wa-link" href="#" target="_blank" rel="noopener">SOLICITAR UMA PROPOSTA <svg class="arr" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+  <div class="links">
+    <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a>
+    <a id="mailLink" href="#">E-mail</a>
+    <button type="button" id="copyBtn">Copiar contato</button>
+    <span class="muted" id="copyMsg" role="status"></span>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><strong>PEDRO VASCONCELLOS</strong><span class="muted">Audiovisual & Content Creation</span><span class="muted">2026 © Todos os direitos reservados.</span></div>
+  <nav aria-label="Contato"><a id="fIg" href="#" target="_blank" rel="noopener">Instagram</a><a class="wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="fMail" href="#">E-mail</a></nav>
+</footer>
+
+<dialog id="modal" aria-label="Detalhes do projeto">
+  <button class="m-close" id="mClose" aria-label="Fechar">×</button>
+  <div class="m-body"><div class="frame" id="mMedia"></div>
+    <div class="m-info"><small class="muted" id="mCat"></small><h3 id="mTitle"></h3><p id="mDesc"></p><p><strong>Minha participação:</strong> <span id="mRole"></span></p></div></div>
+</dialog>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO — edite só esta área
+   ============================================================ */
+const CONFIG = {
+  name: "Pedro Vasconcellos",
+  whatsapp: "5521992217171",
+  email: "vasconcellospedro405@gmail.com",
+  instagram: "pedro.s.vasconcellos",
+  waMessage: "Olá, Pedro! Vi seu portfólio e quero conversar sobre um projeto.",
+  heroPhrase: "Transformo ideias em imagens e histórias que merecem ser vistas.",
+  heroRole: "Audiovisual & Content Creation",
+  heroSkills: "Captação | Edição | Storymaker",
+  about: "Meu trabalho começa antes da câmera e continua depois do último corte. Gosto de observar o que passa despercebido, encontrar o ângulo certo e transformar momentos em conteúdo que comunica.",
+  areas: ["Captação audiovisual","Edição de vídeo","Storymaker","Criação de conteúdo"],
+  // PROJETOS — troque pelos reais. media: caminho de imagem (.jpg/.png/.webp) ou vídeo (.mp4). Vazio = espaço reservado.
+  projects: [
+    {title:"Hack Meridian | Rio de Janeiro 2025", category:"Eventos", desc:"Um evento em que pessoas se reúnem durante um período determinado para desenvolver soluções criativas e inovadoras para um problema ou desafio.", role:"Captação", media:"Hack_Meridian.mp4", ratio:"9/16"},
+    {title:"@viniciusmiragaia_", category:"Redes sociais", desc:"Uma edição dinâmica, mostrando os detalhes do corte, o processo e o resultado final. Tudo com ritmo, criatividade e uma pegada visual que valoriza o trabalho do cabeleireiro e chama a atenção nas redes sociais.", role:"Edição de vídeo", media:"viniciusmiragaia.mp4", ratio:"9/16"},
+    {title:"Super Acomodação", category:"Audiovisual", desc:"Captação de imagens e edição de um vídeo para apresentar o chalé, valorizando cada detalhe do espaço, o contato com a natureza e a experiência de estar ali. Uma produção leve e envolvente, transmitindo a sensação de tranquilidade e aconchego que o lugar oferece.", role:"Captação e edição", media:"Super_Acomodacao.mp4", ratio:"16/9"},
+    {title:"Vira Lar", category:"Conteúdo para marcas", desc:"Criação de conteúdo do início ao fim, desde o desenvolvimento do roteiro até a captação e edição. Um vídeo dinâmico e criativo, pensado para apresentar a Vira Lar de forma leve, valorizar a marca e gerar conexão com o público.", role:"Roteiro, captação e edição", media:"Vira_Lar.mp4", ratio:"9/16"},
+    {title:"Nosso Corre + Fila", category:"Conteúdo para marcas", desc:"Participação na captação de imagens e na construção do conteúdo audiovisual para o Nosso Corre + Fila, em parceria com a agência Ekko, contribuindo para transformar a proposta em um vídeo dinâmico e envolvente.", role:"Captação e construção do conteúdo", media:"Nosso_Corre_Fila.mp4", ratio:"9/16"},
+    {title:"Nota Legal | Gênesis", category:"Eventos", desc:"Evento realizado pela Prefeitura em parceria com a Gênesis. Fiquei responsável pela cobertura dos stories durante o evento e pela produção de um Reels final para a empresa patrocinadora.", role:"Stories e Reels", media:"Nota_Legal_Genesis.mp4", ratio:"9/16"}
+  ],
+  services: [
+    ["Captação audiovisual","Registro de imagens e vídeos com atenção à composição, movimento e narrativa."],
+    ["Edição de vídeo","Montagem, ritmo, narrativa visual e finalização de conteúdos."],
+    ["Storymaker","Produção de conteúdo em tempo real para eventos, marcas e experiências."],
+    ["Criação de conteúdo","Desenvolvimento de materiais audiovisuais para comunicação digital e redes sociais."]
+  ]
+};
+
+/* ============================================================
+   CÓDIGO
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const mediaEl = (src, alt) => {
+  if(!src) return null;
+  if(/\.(mp4|webm|mov)$/i.test(src)){   // vídeo: só baixa quando aparece na tela (economiza dados e banda)
+    const v=document.createElement("video");
+    Object.assign(v,{muted:true,loop:true,playsInline:true,controls:false,preload:"none",poster:src.replace(/\.\w+$/,".jpg")});
+    v.setAttribute("muted",""); v.setAttribute("playsinline",""); v.dataset.src=src; return v;
+  }
+  return Object.assign(document.createElement("img"),{src,alt:alt||"",loading:"lazy"});
+};
+const vio = new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
+  if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }),{threshold:.25,rootMargin:"150px"});
+function fillFrame(frame, src, alt, placeholder){
+  const el = mediaEl(src, alt);
+  if(el){ frame.textContent=""; frame.appendChild(el); if(el.tagName==="VIDEO") vio.observe(el); } else if(placeholder){ frame.textContent = placeholder; }
+}
+
+// Wordmark do topo: letras que sobem uma a uma
+(()=>{ const wm=$("#wm"); wm.textContent=""; [...CONFIG.name.toLowerCase().replace(/\s+/g,"")].forEach((c,i)=>{ const sp=document.createElement("span"); sp.textContent=c; sp.style.setProperty("--i",i); wm.appendChild(sp); });
+  const d=document.createElement("span"); d.className="pt"; d.style.setProperty("--i",wm.children.length); wm.appendChild(d); })();
+
+// Textos
+$("#heroPhrase").textContent = CONFIG.heroPhrase;
+$("#heroRole").textContent = CONFIG.heroRole;
+$("#heroSkills").textContent = CONFIG.heroSkills;
+$("#aboutText").textContent = CONFIG.about;
+$("#areas").innerHTML = CONFIG.areas.map(a=>`<li>${a}</li>`).join("");
+
+// WhatsApp (wa.me com mensagem codificada)
+const digits = CONFIG.whatsapp.replace(/\D/g,"");
+const waUrl = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(CONFIG.waMessage)}` : "";
+document.querySelectorAll(".wa-link").forEach(a=>{
+  if(waUrl){ a.href = waUrl; a.target="_blank"; a.rel="noopener"; }
+  else a.addEventListener("click",e=>{ if(a.getAttribute("href")==="#"||a.getAttribute("href")==="#contato"){ /* sem número configurado */ } });
+});
+if(!digits) console.warn("Configure CONFIG.whatsapp com seu número (ex.: 5511999999999).");
+
+// Instagram e e-mail
+const ig = CONFIG.instagram ? `https://instagram.com/${CONFIG.instagram.replace("@","")}` : "#";
+["#igLink","#fIg"].forEach(s=>$(s).href = ig);
+const mail = CONFIG.email ? `mailto:${CONFIG.email}` : "#";
+["#mailLink","#fMail"].forEach(s=>$(s).href = mail);
+
+// Copiar contato
+$("#copyBtn").addEventListener("click", async ()=>{
+  const txt = [CONFIG.email, digits && "+"+digits].filter(Boolean).join(" | ") || "Configure e-mail e WhatsApp";
+  try{ await navigator.clipboard.writeText(txt); $("#copyMsg").textContent="Copiado."; }
+  catch{ $("#copyMsg").textContent=txt; }
+  setTimeout(()=>$("#copyMsg").textContent="",3000);
+});
+
+// Serviços
+$("#services").innerHTML = CONFIG.services.map((s,i)=>
+  `<article><span class="n">0${i+1}</span><h3>${s[0]}</h3><p class="muted">${s[1]}</p></article>`).join("");
+
+// Projetos
+const grid = $("#grid"), filters = $("#filters");
+CONFIG.projects.forEach((p,i)=>{
+  const b = document.createElement("button");
+  b.className="proj rv"; b.dataset.cat=p.category; b.dataset.i=i;
+  b.innerHTML = `<div class="frame" style="--r:${p.ratio}">${p.media?"":"Espaço para foto/vídeo"}</div><h3>${p.title}</h3><small>${p.category}</small>`;
+  fillFrame(b.querySelector(".frame"), p.media, p.title);
+  grid.appendChild(b);
+});
+const cats = ["Todos", ...new Set(CONFIG.projects.map(p=>p.category))];
+filters.innerHTML = cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${c}</button>`).join("");
+filters.addEventListener("click",e=>{
+  const btn = e.target.closest("button"); if(!btn) return;
+  filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===btn));
+  grid.querySelectorAll(".proj").forEach(p=>p.hidden = btn.textContent!=="Todos" && p.dataset.cat!==btn.textContent);
+});
+
+// Visualização ampliada
+const modal = $("#modal");
+grid.addEventListener("click",e=>{
+  const card = e.target.closest(".proj"); if(!card) return;
+  const p = CONFIG.projects[card.dataset.i];
+  $("#mCat").textContent=p.category; $("#mTitle").textContent=p.title; $("#mDesc").textContent=p.desc; $("#mRole").textContent=p.role;
+  const f = $("#mMedia"); f.textContent="Espaço para foto/vídeo";
+  const el = mediaEl(p.media,p.title);
+  if(el){ f.textContent=""; if(el.tagName==="VIDEO"){el.src=p.media;el.preload="auto";el.controls=true;el.muted=false;el.loop=false;el.autoplay=false;} f.appendChild(el); }
+  modal.showModal();
+});
+$("#mClose").addEventListener("click",()=>modal.close());
+modal.addEventListener("click",e=>{ if(e.target===modal) modal.close(); });
+modal.addEventListener("close",()=>{ const v=modal.querySelector("video"); if(v) v.pause(); });
+
+
+// Revelação suave dos projetos ao rolar
+const io = new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("on"); io.unobserve(x.target);} }),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ============================================================
+   SCROLL REVEAL + MOEDA 3D DA LOGO (Three.js + GSAP/ScrollTrigger)
+   Hierarquia da moeda: root (flutuação + lançamento) > tilt (oscilação) > spin (giro do scroll)
+   O canvas fica fixo no canto superior direito do hero; a rotação não muda a posição dele.
+   ============================================================ */
+(function(){
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+addEventListener("load",()=>{
+  if(window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  zoom(); reveals(); coin();
+});
+
+function reveals(){
+  if(reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.utils.toArray(".tag,section:not(.hero) h2,.about .copy,#areas li,.svc article,.contact p,.contact .btn,.links").forEach(el=>{
+    gsap.from(el,{y:36,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+  });
+}
+
+/* ZOOM DE ENTRADA: ao rolar, o nome se aproxima do quadrado terracota, que preenche a tela e dissolve na próxima seção */
+function zoom(){
+  if(reduce || !window.gsap || !window.ScrollTrigger) return;
+  ScrollTrigger.config({ignoreMobileResize:true});
+  const hero=document.querySelector(".hero"), wm=document.querySelector("#wm"), sq=wm&&wm.querySelector(".pt"); if(!sq) return;
+  let tl=null, lastW=0;
+  const build=()=>{
+    if(tl){ tl.scrollTrigger.kill(true); tl.kill(); gsap.set([wm,sq,".hero-info",".hero-img","#coin",".hero-wipe"],{clearProps:"transform,opacity"}); }
+    lastW=innerWidth;
+    const hr=hero.getBoundingClientRect(), r=sq.getBoundingClientRect();
+    const cx=r.left-hr.left+r.width/2, cy=r.top-hr.top+r.height/2, W=10;
+    const need=Math.max(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))*2.1;   // tamanho para cobrir a tela inteira
+    const extra=need/sq.offsetWidth/W;
+    gsap.set(wm,{transformOrigin:(sq.offsetLeft+sq.offsetWidth/2)+"px "+(sq.offsetTop+sq.offsetHeight/2)+"px"});
+    tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{trigger:hero,start:"top top",end:"+=170%",pin:true,scrub:1,anticipatePin:1}});
+    tl.to(".hero-info",{opacity:0,y:-30,duration:.12},0)
+      .to(".hero-img",{scale:1.12,opacity:.35,duration:.6},0)
+      .to(wm,{scale:W,duration:.9,ease:"power2.in"},0)
+      .to(sq,{scale:extra,duration:.9,ease:"power3.in"},0)
+      .to("#coin",{opacity:0,duration:.1},.45)
+      .to(".hero-wipe",{opacity:1,duration:.12},.88);
+  };
+  build();
+  let t=0; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(innerWidth!==lastW) build(); },350); });
+}
+
+function coin(){
+  const cvs=document.querySelector("#coin"); if(!cvs) return;
+  const fallback=()=>{ cvs.style.display="none"; const i=document.querySelector("#coinFb"); i.src="logo-coin.png"; i.hidden=false; };
+  if(!window.THREE) return fallback();
+  const low=(navigator.hardwareConcurrency||4)<=4||innerWidth<700;
+  let R; try{ R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true}); }catch(e){ return fallback(); }
+  R.setPixelRatio(Math.min(devicePixelRatio,low?1.75:2)); R.outputEncoding=THREE.sRGBEncoding; R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.1;
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(20,1.45,.1,50); cam.position.set(0,0,4.54);
+
+  /* Iluminação de estúdio: softboxes refletidas no metal */
+  const pm=new THREE.PMREMGenerator(R), env=new THREE.Scene(); env.background=new THREE.Color(0x1c1c1c);
+  [[8,1.2,0,5,3],[1.2,8,-5,0,3],[1.2,8,5,0,2],[6,.6,0,-3,4]].forEach(([w,h,x,y,z])=>{
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m); });
+  scene.environment=pm.fromScene(env,.02).texture;
+  const key=new THREE.DirectionalLight(0xffffff,.7); key.position.set(-2,2,3); scene.add(key);
+
+  const root=new THREE.Group(), tilt=new THREE.Group(), spin=new THREE.Group();
+  scene.add(root); root.add(tilt); tilt.add(spin);
+  const S={spin:0,lift:0}, F={y:0,sway:0};
+  const render=()=>{
+    root.position.y=F.y+S.lift;
+    tilt.rotation.set(-.06+.1*Math.sin(S.spin*.5),0,.02+.05*Math.sin(S.spin*.7+.5));   // oscilação de moeda no ar
+    spin.rotation.y=S.spin+F.sway;
+    R.render(scene,cam);
+  };
+  const fit=()=>{ const w=cvs.clientWidth,h=cvs.clientHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); render(); };
+
+  const L=new THREE.TextureLoader(), load=u=>new Promise((ok,no)=>L.load(u,ok,undefined,no));
+  Promise.all([load("logo-coin.png"),load("logo-coin-bump.png")]).then(([map,bump])=>{
+    const A=map.image.width/map.image.height; map.encoding=THREE.sRGBEncoding; map.anisotropy=8;
+    /* Corpo: disco oval em grafite metálico com bisel (brilho nas bordas) */
+    const sh=new THREE.Shape(); sh.absellipse(0,0,A/2*1.04,.5*1.04,0,Math.PI*2,false,0);
+    const g=new THREE.ExtrudeGeometry(sh,{depth:.09,bevelEnabled:true,bevelThickness:.035,bevelSize:.035,bevelSegments:4,curveSegments:96}); g.translate(0,0,-.045);
+    spin.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x1c1c1f,metalness:1,roughness:.34,envMapIntensity:1.1})));
+    /* Face frontal e traseira: o desenho original da logo, em relevo suave */
+    const dm=new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.02,metalness:.6,roughness:.32,bumpMap:bump,bumpScale:3,emissive:0xffffff,emissiveMap:map,emissiveIntensity:.22,envMapIntensity:1.2});
+    const pg=new THREE.PlaneGeometry(A,1), f=new THREE.Mesh(pg,dm), b=new THREE.Mesh(pg,dm);
+    f.position.z=.083; b.position.z=-.083; b.rotation.y=Math.PI; spin.add(f,b);
+    fit(); addEventListener("resize",fit);
+    if(reduce) return;
+
+    /* Timelines independentes */
+    gsap.to(F,{y:.04,duration:2.8,ease:"sine.inOut",yoyo:true,repeat:-1});                                    // flutuação leve
+    gsap.fromTo(F,{sway:-.16},{sway:.16,duration:3.6,ease:"sine.inOut",yoyo:true,repeat:-1});                  // balanço em repouso
+    gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1.2}})                // scroll = giro (acelera, desacelera, volta)
+      .to(S,{spin:Math.PI*6,lift:.35,ease:"power2.inOut"});
+    let on=true, raf=0; const loop=()=>{ if(!on){raf=0;return;} render(); raf=requestAnimationFrame(loop); }; loop();
+    new IntersectionObserver(es=>{ on=es[0].isIntersecting; if(on&&!raf) loop(); }).observe(cvs);
+  }).catch(fallback);
+}
+})();
+</script>
+</body>
+</html>
